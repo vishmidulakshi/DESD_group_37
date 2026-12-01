@@ -1,0 +1,7 @@
+{
+  "name": "g37-workers",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node --env-file=.env workers.js" },
+  "dependencies": { "@camunda8/sdk": "8.8.26" }
+}
