@@ -1,0 +1,23 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "1921008"
+  },
+  "schemaVersion": 19,
+  "id": "review-and-confirm-order-096b73e",
+  "components": [
+    {
+      "label": "I confirm this order",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1xibyyh",
+        "columns": null
+      },
+      "id": "Field_1xwekp8",
+      "key": "orderConfirmed"
+    }
+  ],
+  "type": "default"
+}

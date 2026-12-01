@@ -1,0 +1,27 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "6fa9222"
+  },
+  "schemaVersion": 19,
+  "id": "review-basket",
+  "components": [
+    {
+      "label": "Basket items",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_0e123ft",
+        "columns": null
+      },
+      "id": "Field_157llq1",
+      "key": "basketSummary",
+      "readonly": false,
+      "properties": {
+        "key1": "value"
+      }
+    }
+  ],
+  "type": "default"
+}

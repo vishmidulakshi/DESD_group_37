@@ -1,0 +1,33 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "e24511c"
+  },
+  "schemaVersion": 19,
+  "id": "choose-delivery-or-collection-0htxy02",
+  "components": [
+    {
+      "label": "Delivery option",
+      "values": [
+        {
+          "label": "Home delivery",
+          "value": "delivery"
+        },
+        {
+          "label": "Collection from producer",
+          "value": "collection"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_16ukpey",
+        "columns": null
+      },
+      "id": "Field_0alalam",
+      "key": "deliveryOption"
+    }
+  ],
+  "type": "default"
+}

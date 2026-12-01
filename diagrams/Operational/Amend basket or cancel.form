@@ -1,0 +1,23 @@
+{
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Web Modeler",
+    "version": "e24511c"
+  },
+  "schemaVersion": 19,
+  "id": "amend-basket-or-cancel-0avw1rv",
+  "components": [
+    {
+      "label": "Amend my basket",
+      "type": "checkbox",
+      "layout": {
+        "row": "Row_1ysrw9a",
+        "columns": null
+      },
+      "id": "Field_0rg5odt",
+      "key": "amendBasket"
+    }
+  ],
+  "type": "default"
+}
