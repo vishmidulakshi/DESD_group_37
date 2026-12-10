@@ -14,6 +14,9 @@ const PRODUCER_ACCOUNTS = {
 }
 const fs = require('fs')
 
+// How long a published message waits on the broker if the receiving process isn't listening yet
+const MESSAGE_TTL_MS = 10 * 60 * 1000
+
 zeebe.createWorker({
   taskType: 'g37-calculate-order-amounts',
   taskHandler: async (job) => {
@@ -51,7 +54,10 @@ zeebe.createWorker({
     console.log('Total:', orderTotal, 'Commission:', totalCommission)
     console.log('Payouts:', producerPayouts)
 
-    return job.complete({ orderTotal, totalCommission, producerPayouts })
+    // orderId links this order to the Customer process through messages (the correlation key)
+    const orderId = String(job.processInstanceKey)
+
+    return job.complete({ orderId, orderTotal, totalCommission, producerPayouts })
   },
 })
 
@@ -85,6 +91,14 @@ zeebe.createWorker({
     })
 
     console.log('create-payment-page: page ready', page.id)
+
+    // Message flow to the Customer pool: starts the customer's "Pay on Stripe" process
+    await zeebe.publishMessage({
+      name: 'g37-payment-page-ready',
+      correlationKey: job.variables.orderId,
+      variables: { orderId: job.variables.orderId, orderTotal, checkoutUrl: page.url },
+      timeToLive: MESSAGE_TTL_MS,
+    })
 
     return job.complete({ checkoutSessionId: page.id, checkoutUrl: page.url })
   },
@@ -145,6 +159,14 @@ zeebe.createWorker({
     }
 
     console.log('notify-customer-payment-failed: attempt', attempts, '->', customerMessage)
+
+    // Message flow to the Customer pool: starts the customer's "retry or cancel" decision
+    await zeebe.publishMessage({
+      name: 'g37-payment-failed',
+      correlationKey: job.variables.orderId,
+      variables: { orderId: job.variables.orderId, customerMessage, paymentAttempts: attempts },
+      timeToLive: MESSAGE_TTL_MS,
+    })
 
     return job.complete({ customerMessage, paymentAttempts: attempts })
   },
@@ -254,4 +276,49 @@ zeebe.createWorker({
   },
 })
 
-console.log('Workers B running: g37-calculate-order-amounts, g37-create-payment-page, g37-check-payment, g37-notify-customer-payment-failed, g37-log-payment-outage, g37-confirm-order, g37-pay-producers, g37-notify-producers. Press Ctrl+C to stop.')
+// Message end event "Payment finished": tells the platform the customer is done on the Stripe page
+zeebe.createWorker({
+  taskType: 'g37-customer-payment-done',
+  taskHandler: async (job) => {
+    const orderId = job.variables.orderId
+
+    if (!orderId) {
+      return job.fail({ errorMessage: 'No orderId to send the payment message for', retries: 0 })
+    }
+
+    await zeebe.publishMessage({
+      name: 'g37-payment-done',
+      correlationKey: orderId,
+      variables: {},
+      timeToLive: MESSAGE_TTL_MS,
+    })
+
+    console.log('customer-payment-done: sent for order', orderId)
+    return job.complete({ paymentDoneSent: true })
+  },
+})
+
+// Message end event "Decision sent": passes the customer's retry/cancel choice back to the platform
+zeebe.createWorker({
+  taskType: 'g37-customer-send-decision',
+  taskHandler: async (job) => {
+    const orderId = job.variables.orderId
+    const retry = job.variables.Retry === true
+
+    if (!orderId) {
+      return job.fail({ errorMessage: 'No orderId to send the decision for', retries: 0 })
+    }
+
+    await zeebe.publishMessage({
+      name: 'g37-customer-decision',
+      correlationKey: orderId,
+      variables: { Retry: retry },
+      timeToLive: MESSAGE_TTL_MS,
+    })
+
+    console.log('customer-send-decision: order', orderId, 'retry =', retry)
+    return job.complete({ decisionSent: true })
+  },
+})
+
+console.log('Workers B running: g37-calculate-order-amounts, g37-create-payment-page, g37-check-payment, g37-notify-customer-payment-failed, g37-log-payment-outage, g37-confirm-order, g37-pay-producers, g37-notify-producers, g37-customer-payment-done, g37-customer-send-decision. Press Ctrl+C to stop.')
