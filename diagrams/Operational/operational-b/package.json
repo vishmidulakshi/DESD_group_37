@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node --env-file=.env workers.js"
+    "start": "node --env-file=.env workers-b.js"
   },
   "dependencies": {
     "@camunda8/sdk": "8.8.26",

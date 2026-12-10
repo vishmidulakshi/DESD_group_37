@@ -15,17 +15,12 @@ Following successful payment, the marketplace confirms the order, updates invent
 | **Customer** | Wants to purchase products from different producers through one order and payment, choose delivery or collection, and receive clear information about stock and payment issues. |
 | **Producer** | Supplies products and stock information, fulfils their part of a confirmed order, and receives order notifications and the correct attributable amount after commission. |
 | **Marketplace platform — Bristol Food Network** | Validates stock, coordinates checkout, creates and splits orders, calculates producer amounts and commission, manages payment outcomes, updates inventory and communicates with customers and producers. |
-| **Payment service** | Receives payment requests and returns payment outcomes, such as success or decline. Temporary service unavailability must also be considered. No live payment processing is intended. |
+| **Payment service** | Receives payment requests and returns payment outcomes, such as success or decline. Temporary service unavailability must also be considered. Implemented with **Stripe in test mode** (sandbox): no real money and no real cards. |
 | **Marketplace administrators and operators** | May oversee marketplace operations and support exceptions that cannot be resolved automatically, if this responsibility is included in the agreed process scope. |
 
-## Team and Roles
+## Team
 
-| Member | Role | Main responsibilities |
-|---|---|---|
-| **Mohamed** | **Project Manager and Integration Lead** | Coordinate sprints and meetings; maintain the sprint plan, backlog, priorities and task assignments; monitor progress and dependencies; coordinate reviews and demonstrations; support integration and ensure that contributions and project records are accurate. |
-| **Wishmi** | **Requirements and Strategic Process Analyst** | Analyse the case study and selected use case; document requirements and process boundaries; identify major enterprise processes, actors and interactions; lead the strategic BPMN model. |
-| **Nacer** | **Stakeholder and i* Modelling Lead** | Identify stakeholders, goals, softgoals, tasks, resources and dependencies; lead the i* Strategic Dependency (SD) and Strategic Rationale (SR) models; ensure that stakeholder analysis informs process design. |
-| **Lin** | **Operational BPMN and Camunda Lead** | Coordinate detailed operational BPMN modelling; lead Camunda implementation; define user tasks, forms, service tasks, variables, gateways and exception handling; support end-to-end demonstrations. |
+Mohamed, Wishmi, Nacer and Lin. Who did what is recorded in the signed contribution matrix in this repository.
 
 ## Functional Scope
 
@@ -115,19 +110,6 @@ Functionality B depends on the order prepared by Functionality A. The checkout p
 - Refund processing, unless required by the module team.
 - Delivery-provider integrations beyond those explicitly included in the agreed prototype.
 
-## Modelling and Implementation Approach
-
-The project will use stakeholder analysis and business process modelling to establish the requirements and responsibilities of the marketplace.
-
-The planned modelling and implementation work includes:
-
-- **i* Strategic Dependency (SD) model:** Represents stakeholders and their dependencies on one another.
-- **i* Strategic Rationale (SR) model:** Explores stakeholder goals, tasks, resources, softgoals and the reasoning behind decisions.
-- **Strategic-level BPMN model:** Represents the marketplace at an enterprise level, showing its main processes, participants and interactions.
-- **Two operational BPMN models:** Represent the agreed major functionalities in greater detail, including normal, alternative and exception paths.
-- **Camunda implementation:** Implements the agreed processes using appropriate user tasks, service tasks, forms, variables, gateways and error handling.
-- **Demonstration evidence:** Shows the models and implemented behaviour required for the relevant assessment stage.
-
 ## Quality and Design Considerations
 
 - Keep the strategic BPMN model at an enterprise-level abstraction.
@@ -141,23 +123,35 @@ The planned modelling and implementation work includes:
 - Consider privacy, security, accessibility, fairness and professional responsibilities when designing data handling and user interactions.
 - Maintain meaningful version-control history and accurate evidence of individual contributions.
 
-## Development Workflow
+## How to Run
 
-1. Record requirements, assumptions and unresolved questions.
-2. Break the work into sprint-sized backlog items with an owner, priority and acceptance criteria.
-3. Develop and review models incrementally.
-4. Maintain the sprint plan and backlog as work progresses.
-5. Use version control and meaningful commit messages.
-6. Record design decisions, blockers, reviews and demonstration evidence.
-7. Check traceability between requirements, models and implementation.
-8. Update the documentation as the group confirms requirements and makes design decisions.
+Both operational models run on Camunda 8 (SaaS) with Node.js job workers.
 
-## Open Decisions
+1. In Camunda Web Modeler, deploy the `.bpmn` file and its `.form` files from `diagrams/Operational/operational-a/` or `diagrams/Operational/operational-b/`.
+2. In the same folder, create a `.env` file (never committed) with your Camunda API client credentials (`ZEEBE_*` / `CAMUNDA_*` variables). Operational BPMN B also needs `STRIPE_SECRET_KEY` (a Stripe **test-mode** secret key).
+3. Install and start the workers:
+   ```
+   npm install
+   node --env-file=.env workers.js      # Operational BPMN A
+   node --env-file=.env workers-b.js    # Operational BPMN B
+   ```
+4. Start a process instance from the start form and complete the user tasks in Tasklist; follow progress in Operate.
 
-- Confirm the two major functionalities and their boundaries.
-- Confirm the final allocation of responsibilities among group members.
-- Agree where the 5% commission is calculated and which charges are included in the calculation.
-- Agree how payment-service unavailability, retry limits and recovery should behave.
-- Agree how delivery or collection arrangements are represented in the prototype.
-- Confirm the Camunda version and implementation approach.
-- Record any additional assumptions required for the demonstration.
+**Stripe test cards (Operational BPMN B):** `4242 4242 4242 4242` (success), `4000 0000 0000 0002` (declined), `4000 0000 0000 0119` (processing error, treated as service unavailable). Any future expiry date and any CVC.
+
+**Data persistence:** stock is held in memory in the workers (reset on restart). Payment-service outages are appended to `payment-outages.log` in the Operational BPMN B folder.
+
+## Documentation
+
+- `docs/Legal, Ethical, Social and Professional Considerations Report.docx`: LESP issues identified through the i* softgoals, how they are implemented in the operational models and workers, and current limitations.
+- `docs/traceability.md`: traceability between the i* models, strategic BPMN, operational BPMN and implementation.
+
+## Decisions Made
+
+- **Functionalities:** A (Checkout and Order Preparation) and B (Payment and Order Completion), as described above.
+- **Responsibilities:** recorded in the signed contribution matrix.
+- **5% commission:** calculated in Operational BPMN B (`g37-calculate-order-amounts`) on each producer's subtotal and deducted from the producer's share, so it is not added to the customer's price.
+- **Payment outcomes:** success, decline and service unavailability are separate paths. Service outages are logged automatically (`g37-log-payment-outage`) and reviewed by an admin. The customer can retry up to 3 attempts; the previous Stripe payment page is expired before each retry.
+- **Delivery or collection:** customer user tasks in Operational BPMN A (delivery address, or a collection slot at least 48 hours ahead).
+- **Implementation:** Camunda 8 (SaaS) with Node.js job workers using `@camunda8/sdk`; Stripe test mode for payment and producer transfers.
+- **Assumption for the demonstration:** Operational BPMN B starts from a manual "Test order" form, because the automatic hand-over from A to B is not yet implemented.
