@@ -10,10 +10,10 @@ This document shows that every detailed operational task can be traced back to a
 
 | Model | Owner | File |
 |---|---|---|
-| i* Strategic Dependency (SD) and Strategic Rationale (SR) | Nacer | `istar/SD-SR-FINAL.svg` (earlier SD-only files: `istar/SD-Diagram.svg`, `istar/SD-Diagram.json`) |
+| i* Strategic Dependency (SD) and Strategic Rationale (SR) | Nacer | `istar/SD-SR-FINAL.svg` (SD-only files: `istar/SD-Diagram.svg`, `istar/SD-Diagram.txt`) |
 | Strategic BPMN (Use Case 2 master) | Wishmi (admin exception lane added by Mohamed) | `diagrams/strategic/Strategic_BPMN.png` and `diagrams/strategic/Strategic_BPMN.bpmn` (final version).  |
 | Operational BPMN A – Checkout and Order Preparation | Wishmi | `diagrams/Operational/operational-a/Operational-A-Checkout-and-Order-Preparation.bpmn` and `diagrams/Operational/operational-a/Operational-A-Checkout-and-Order-Preparation.png` |
-| Operational BPMN B – Payment and Outcome | Lin | `diagrams/Operational/Operational BPMN model B, Payment and Outcome` |
+| Operational BPMN B – Payment and Outcome | Lin - Nacer | `diagrams/Operational/operational-b/Operational BPMN Model B diagram.bpmn` `diagrams/Operational/operational-b/Operational BPMN Model B diagram.svg`|
 
 ## 2. i* element types 
 
