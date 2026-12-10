@@ -2,10 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="ffa5534" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="Collaboration_0n1f0nq">
     <bpmn:participant id="Participant_154ifv8" name="Bristol Food Network platform" processRef="Process_0rqscms" />
-    <bpmn:participant id="Participant_0pr6lvc" name="Producer" />
     <bpmn:participant id="Participant_143xqrs" name="Customer" />
-    <bpmn:messageFlow id="Flow_0xy6hvw" name="Collection details" sourceRef="Activity_0e5ln7f" targetRef="Participant_0pr6lvc" />
-    <bpmn:messageFlow id="Flow_1c99t3j" name="Collection confirmed" sourceRef="Participant_0pr6lvc" targetRef="Event_0cessrv" />
     <bpmn:messageFlow id="Flow_09mzbo0" name="Basket submitted" sourceRef="Participant_143xqrs" targetRef="Activity_0olteer" />
     <bpmn:messageFlow id="Flow_01qtuhh" name="Order decision" sourceRef="Participant_143xqrs" targetRef="Activity_0z4irup" />
   </bpmn:collaboration>
@@ -36,11 +33,13 @@
         <bpmn:flowNodeRef>Activity_066z400</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0w5btzj</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0e5ln7f</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Event_0cessrv</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_1gy9uqx</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0wyzcr3</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_1djxlm6</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_179zq7x</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_18p0b8u" name="Producer">
+        <bpmn:flowNodeRef>Event_0cessrv</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
     <bpmn:startEvent id="StartEvent_1" name="Customer opens basket">
@@ -178,11 +177,6 @@
       <bpmn:incoming>Flow_1bt5cyq</bpmn:incoming>
       <bpmn:outgoing>Flow_16heq9f</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:intermediateCatchEvent id="Event_0cessrv" name="Collection confirmed">
-      <bpmn:incoming>Flow_16heq9f</bpmn:incoming>
-      <bpmn:outgoing>Flow_1mwi8dx</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_1ysgr15" messageRef="Message_0eggqtu" />
-    </bpmn:intermediateCatchEvent>
     <bpmn:exclusiveGateway id="Gateway_1gy9uqx">
       <bpmn:incoming>Flow_0b7bfkz</bpmn:incoming>
       <bpmn:incoming>Flow_1mwi8dx</bpmn:incoming>
@@ -240,6 +234,11 @@
     <bpmn:sequenceFlow id="Flow_1mwi8dx" sourceRef="Event_0cessrv" targetRef="Gateway_1gy9uqx" />
     <bpmn:sequenceFlow id="Flow_0rvn02q" sourceRef="Event_179zq7x" targetRef="Activity_0wyzcr3" />
     <bpmn:sequenceFlow id="Flow_1y9891g" sourceRef="Activity_0wyzcr3" targetRef="Event_1djxlm6" />
+    <bpmn:intermediateCatchEvent id="Event_0cessrv" name="Collection confirmed">
+      <bpmn:incoming>Flow_16heq9f</bpmn:incoming>
+      <bpmn:outgoing>Flow_1mwi8dx</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1ysgr15" messageRef="Message_0eggqtu" />
+    </bpmn:intermediateCatchEvent>
   </bpmn:process>
   <bpmn:message id="Message_0eggqtu" name="Collection confirmed">
     <bpmn:extensionElements>
@@ -249,7 +248,7 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0n1f0nq">
       <bpmndi:BPMNShape id="Participant_154ifv8_di" bpmnElement="Participant_154ifv8" isHorizontal="true">
-        <dc:Bounds x="175" y="260" width="2365" height="900" />
+        <dc:Bounds x="175" y="260" width="2365" height="1020" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_13cawxg_di" bpmnElement="Lane_13cawxg" isHorizontal="true">
@@ -258,6 +257,10 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_090dm8h_di" bpmnElement="Lane_090dm8h" isHorizontal="true">
         <dc:Bounds x="205" y="600" width="2335" height="560" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_18p0b8u_di" bpmnElement="Lane_18p0b8u" isHorizontal="true">
+        <dc:Bounds x="205" y="1160" width="2335" height="120" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
@@ -354,12 +357,6 @@
         <dc:Bounds x="1530" y="660" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0xw4hp6_di" bpmnElement="Event_0cessrv">
-        <dc:Bounds x="1682" y="862" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1662" y="825" width="75" height="27" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1gy9uqx_di" bpmnElement="Gateway_1gy9uqx" isMarkerVisible="true">
         <dc:Bounds x="1785" y="755" width="50" height="50" />
       </bpmndi:BPMNShape>
@@ -377,6 +374,12 @@
         <dc:Bounds x="2332" y="462" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="2311" y="505" width="78" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0xw4hp6_di" bpmnElement="Event_0cessrv">
+        <dc:Bounds x="1692" y="1212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1672" y="1175" width="75" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1nz2yyt_di" bpmnElement="Event_179zq7x">
@@ -512,13 +515,13 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_16heq9f_di" bpmnElement="Flow_16heq9f">
-        <di:waypoint x="1610" y="740" />
-        <di:waypoint x="1610" y="880" />
-        <di:waypoint x="1682" y="880" />
+        <di:waypoint x="1580" y="740" />
+        <di:waypoint x="1580" y="1230" />
+        <di:waypoint x="1692" y="1230" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1mwi8dx_di" bpmnElement="Flow_1mwi8dx">
-        <di:waypoint x="1718" y="880" />
-        <di:waypoint x="1810" y="880" />
+        <di:waypoint x="1728" y="1230" />
+        <di:waypoint x="1810" y="1230" />
         <di:waypoint x="1810" y="805" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0rvn02q_di" bpmnElement="Flow_0rvn02q">
@@ -529,9 +532,6 @@
         <di:waypoint x="1390" y="980" />
         <di:waypoint x="1390" y="1052" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="Participant_1d1ywbh_di" bpmnElement="Participant_0pr6lvc" isHorizontal="true">
-        <dc:Bounds x="1340" y="1240" width="560" height="60" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Participant_13cq0yn_di" bpmnElement="Participant_143xqrs" isHorizontal="true">
         <dc:Bounds x="175" y="80" width="2365" height="60" />
       </bpmndi:BPMNShape>
@@ -547,20 +547,6 @@
         <di:waypoint x="1870" y="440" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1874" y="203" width="91" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0xy6hvw_di" bpmnElement="Flow_0xy6hvw">
-        <di:waypoint x="1550" y="740" />
-        <di:waypoint x="1550" y="1240" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1558" y="1083" width="84" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1c99t3j_di" bpmnElement="Flow_1c99t3j">
-        <di:waypoint x="1700" y="1240" />
-        <di:waypoint x="1700" y="898" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1712" y="1083" width="115" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
