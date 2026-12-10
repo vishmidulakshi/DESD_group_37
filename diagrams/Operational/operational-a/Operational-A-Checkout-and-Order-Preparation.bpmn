@@ -49,7 +49,7 @@
       <bpmn:documentation>Traces to: Strategic BPMN – Customer reviews basket (Use Case 2). i* goal: Customer places multi-vendor order.</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="review-basket" />
+        <zeebe:formDefinition formId="g37-review-basket" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_022tx7r</bpmn:incoming>
       <bpmn:outgoing>Flow_0ct8538</bpmn:outgoing>
@@ -97,7 +97,7 @@
     <bpmn:userTask id="Activity_0yhpdte" name="Amend basket or cancel">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="amend-basket-or-cancel-0avw1rv" />
+        <zeebe:formDefinition formId="g37-amend-basket-or-cancel" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0ltprx6</bpmn:incoming>
       <bpmn:outgoing>Flow_13mciyv</bpmn:outgoing>
@@ -106,7 +106,7 @@
       <bpmn:documentation>Traces to: Strategic BPMN – Confirm order. i* goal: Order confirmed by customer</bpmn:documentation>
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="review-and-confirm-order-096b73e" />
+        <zeebe:formDefinition formId="g37-review-and-confirm-order" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_16x4mea</bpmn:incoming>
       <bpmn:outgoing>Flow_1fzerko</bpmn:outgoing>
@@ -125,7 +125,7 @@
     <bpmn:userTask id="Activity_1g6byku" name="Choose delivery or collection">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="choose-delivery-or-collection-0htxy02" />
+        <zeebe:formDefinition formId="g37-choose-delivery-or-collection" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0j75f9m</bpmn:incoming>
       <bpmn:outgoing>Flow_1eypw6b</bpmn:outgoing>
@@ -138,7 +138,7 @@
     <bpmn:userTask id="Activity_130ngm0" name="Choose collection time slot (min. 48 hours ahead)">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="choose-collection-time-slot-min-48-hours-ahead-0zwq1ow" />
+        <zeebe:formDefinition formId="g37-choose-collection-slot" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_0vodwz9</bpmn:incoming>
       <bpmn:outgoing>Flow_1bt5cyq</bpmn:outgoing>
@@ -146,7 +146,7 @@
     <bpmn:userTask id="Activity_08q9jec" name="Enter delivery address">
       <bpmn:extensionElements>
         <zeebe:userTask />
-        <zeebe:formDefinition formId="enter-delivery-address" />
+        <zeebe:formDefinition formId="g37-enter-delivery-address" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_01s01j4</bpmn:incoming>
       <bpmn:outgoing>Flow_1ry0ts6</bpmn:outgoing>
@@ -251,16 +251,16 @@
         <dc:Bounds x="175" y="260" width="2365" height="1020" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_13cawxg_di" bpmnElement="Lane_13cawxg" isHorizontal="true">
-        <dc:Bounds x="205" y="260" width="2335" height="340" />
+      <bpmndi:BPMNShape id="Lane_18p0b8u_di" bpmnElement="Lane_18p0b8u" isHorizontal="true">
+        <dc:Bounds x="205" y="1160" width="2335" height="120" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_090dm8h_di" bpmnElement="Lane_090dm8h" isHorizontal="true">
         <dc:Bounds x="205" y="600" width="2335" height="560" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_18p0b8u_di" bpmnElement="Lane_18p0b8u" isHorizontal="true">
-        <dc:Bounds x="205" y="1160" width="2335" height="120" />
+      <bpmndi:BPMNShape id="Lane_13cawxg_di" bpmnElement="Lane_13cawxg" isHorizontal="true">
+        <dc:Bounds x="205" y="260" width="2335" height="340" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1" bioc:stroke="#0d4372" bioc:fill="#bbdefb" color:background-color="#bbdefb" color:border-color="#0d4372">
